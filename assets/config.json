@@ -1,0 +1,55 @@
+{
+    "board_size": [192, 176],
+
+    "drawers": [
+        {"name": "chorizo", "position": [32, 32],"sprites":[9,0]},
+        {"name": "potato", "position": [16, 160],"sprites":[8,0]},
+        {"name": "onion", "position": [0, 32],"sprites":[7,0]},
+        {"name": "tomato", "position": [0, 160],"sprites":[5,0]},
+        {"name": "eggs", "position": [16, 32],"sprites":[6,0]}
+    ],
+
+    "tiles": [
+        {
+            "name": "floor",
+            "rows": [5,6,7],
+            "sprites":[15,9,15,10]
+        },
+        {
+            "name": "floor",
+            "rows": [1,2,3],
+            "sprites":[15,9,15,10]
+        },
+        {"name": "wall","positions": [
+        [0,96], [32,96], [64,96],
+        [96,96], [128,96], [176,96]
+    ],
+    "sprites": [8,4]
+    },
+    {"name": "pass","positions": [
+        [16,96], [48,96], [112,96], [160,96]
+    ],
+    "sprites": [7,5]
+    },
+    {"name": "free_worktop","positions": [
+        [48,32], [80,32], [112,32],
+        [128,32], [144,32], [160,32],
+        [32,160], [48,160], [64,160],
+        [96,160], [160,160], [176,160]
+    ],
+    "sprites": [9,4]
+}
+    ],
+
+    "stations": [
+        {"name": "chopping_board","position": [64, 32],"sprites":[12,2]},
+        {"name": "chopping_board","position": [80, 160],"sprites":[12,2]},
+        {"name": "blender", "position": [96, 32],"sprites":[0,0]},
+        {"name": "pan", "position": [112, 160],"sprites":[13,0]},
+        {"name": "plate","position":[144,160],"sprites":[15,0]},
+        {"name": "serve","position":[176,32],"sprites":[0,4]},
+        {"name": "bin","position":[80,96],"sprites":[0,3]},
+        {"name": "sink","position":[144,96],"sprites":[8,3]},
+        {"name": "return","position":[128,160],"sprites":[12,3]}
+    ]
+}
