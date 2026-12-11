@@ -1,6 +1,7 @@
 
 from ingredients import Ingredient
 from dish import Dish
+import pyxel
 INGREDIENTS = ("tomato", "potato", "onion", "chorizo", "eggs")
 
 class Chef:
@@ -100,6 +101,7 @@ class Chef:
         obj = kitchen.get_adjacent_object(self)
         if obj is None:
             self.say("Too far away!")
+            pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
             return
         name = obj["name"]
         if name == "free_worktop" or name=="pass":
@@ -107,12 +109,16 @@ class Chef:
             on_table = kitchen.worktop_dishes.get(pos)
             if self.dish is not None and on_table is None:
                 kitchen.worktop_dishes[pos] = self.dish
+                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.dish = None
             elif self.dish is None and on_table is not None:
+                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.dish = kitchen.worktop_dishes.pop(pos)
             elif self.dish is not None:
+                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.say("Table full!")
             else:
+                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.say("Nothing here!")
             return
 
@@ -133,8 +139,10 @@ class Chef:
             if self.dish is None:
                 self.dish = Dish()
             else:
+                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.say("You have a plate!")
         elif self.dish is None:
+            pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
             self.say("Get a plate first!")
         elif name in INGREDIENTS:
             if not self.dish.add_ingredient(Ingredient(name, self.x, self.y)):

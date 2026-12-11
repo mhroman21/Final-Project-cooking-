@@ -31,30 +31,23 @@ class Board:
         #pyxel.playm(0, loop=True)
         
 
-# Melody: bouncy arpeggios in C major (triangle wave)
-        pyxel.sounds[0].set(
-            "e3g3c4e4g4e4c4g3a3c4e4a4g4e4d4c4",  # notes
-            "t",                                  # tone: triangle (repeats for all notes)
-            "5",                                  # volume 0-7
-            "f",                                  # effect: fade out = short, plucky notes
-            20,                                   # speed (lower = faster)
-            )
+        
 
-# Bass: notes on the beat with rests between (pulse wave)
-        pyxel.sounds[1].set(
-            "c2rg2rc2rg2rf2rc3rg2rd3r",
-            "p",
-            "3",
-            "f",
-            20,
-        )
+        pyxel.init(self.width, self.height, title="Pyxel game demo",display_scale=4)
+        pyxel.load("assets/zservice_rush.pyxres")   # load FIRST
 
-# Play both at once on separate channels
+# Music
+        pyxel.sounds[0].set("e3g3c4e4g4e4c4g3a3c4e4a4g4e4d4c4", "t", "2", "f", 20)
+        pyxel.sounds[1].set("c2rg2rc2rg2rf2rc3rg2rd3r", "p", "1", "f", 20)
+
+# Order effects
+        pyxel.sounds[10].set("g3c4e4g4", "s", "7", "f", 6)   # correct
+        pyxel.sounds[11].set("e2c2a1", "p", "7", "s", 12)    # wrong
+        # Can't pick up / nothing to interact with: short dull "nope"
+        pyxel.sounds[12].set("c3a2", "s", "7", "f", 5)
         pyxel.play(0, 0, loop=True)
         pyxel.play(1, 1, loop=True)
 
-        pyxel.init(self.width, self.height, title="Pyxel game demo",display_scale=4)
-        pyxel.load("assets/zservice_rush.pyxres")
         pyxel.run(self.update, self.draw)
         
 
@@ -94,16 +87,19 @@ class Board:
 
     def fail_delivery(self):
         """Called when a completed dish is handed in but matches no ticket."""
+        pyxel.play(2, 11)
         self.add_failure()
 
     def serve_dish(self, dish):
         """Serve the oldest matching ticket and award its points."""
         for order in self.level.orders[:]:
             if order.recipe == dish.recipe:
+                pyxel.play(2, 10)
                 self.level.orders.remove(order)
                 self.score += order.points
                 return True
         return False
+    
 
     def finish_service(self):
         """End this service without treating remaining tickets as failures."""
