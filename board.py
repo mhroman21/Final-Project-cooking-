@@ -45,6 +45,12 @@ class Board:
         pyxel.sounds[11].set("e2c2a1", "p", "7", "s", 12)    # wrong
         # Can't pick up / nothing to interact with: short dull "nope"
         pyxel.sounds[12].set("c3a2", "s", "7", "f", 5)
+        # Pick up a dish: quick rising "pop"
+        pyxel.sounds[13].set("c3g3", "t", "7", "f", 4)
+# Interact with a station: soft double "tick-tock"
+        pyxel.sounds[14].set("e3c3", "p", "7", "f", 5)
+        # Bin: falling noise "whoosh-thud"
+        pyxel.sounds[15].set("c3a2f2c2", "n", "7", "f", 5)
         pyxel.play(0, 0, loop=True)
         pyxel.play(1, 1, loop=True)
 
@@ -222,20 +228,21 @@ class Board:
 
     def draw_hud(self):
         """Draw the 32-pixel service board, including all waiting tickets."""
-        pyxel.rect(0, 0, self.width, 32, 0)
+        pyxel.rect(0, 0, self.width, 32, 1)
         pyxel.line(0, 31, self.width, 31, 7)
 
         seconds = max(0, (self.frames_left + 29) // 30)
         timer = f"{seconds // 60}:{seconds % 60:02d}"
-        pyxel.text(2, 2, f"L{self.level_number} S{self.score}", 10)
-        pyxel.text(2, 12, f"F{self.failures}/3", 8)
-        pyxel.text(2, 22, f"LEFT {self.level.tickets_left}", 7)
+        self.text_outline(2, 2, f"L{self.level_number} S{self.score}", 10, 0)
+        self.text_outline(2, 12, f"F{self.failures}/3", 8, 0)
+        self.text_outline(2, 22, f"LEFT {self.level.tickets_left}", 7, 0)
 
         # Three 40-pixel tickets fit between the status and timer areas.
         for index, order in enumerate(self.level.orders[:Level.MAX_WAITING]):
-            order.draw(52 + index * 41, 1, 39)
-
-        pyxel.text(self.width - len(timer) * 4 - 3, 2, timer,8 if seconds <= 30 else 7)
+            order.draw(38 + index * 41, 1, 40)
+        timer_x = self.width - len(timer) * 4 - 3
+        timer_color = 8 if seconds <= 30 else 7
+        self.text_outline(timer_x, 2, timer, timer_color, 0)
 
     def draw(self):
         pyxel.cls(0)

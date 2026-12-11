@@ -108,11 +108,11 @@ class Chef:
             pos = tuple(obj["position"])
             on_table = kitchen.worktop_dishes.get(pos)
             if self.dish is not None and on_table is None:
-                kitchen.worktop_dishes[pos] = self.dish
-                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
+                pyxel.play(3, 13)
+                kitchen.worktop_dishes[pos] = self.dish   
                 self.dish = None
             elif self.dish is None and on_table is not None:
-                pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
+                pyxel.play(3, 13)   # channel 3 so it doesn't cut the music or order sounds
                 self.dish = kitchen.worktop_dishes.pop(pos)
             elif self.dish is not None:
                 pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
@@ -137,6 +137,7 @@ class Chef:
                 self.dish = None
         elif name == "plate":
             if self.dish is None:
+                pyxel.play(3,14)
                 self.dish = Dish()
             else:
                 pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
@@ -146,10 +147,13 @@ class Chef:
             self.say("Get a plate first!")
         elif name in INGREDIENTS:
             if not self.dish.add_ingredient(Ingredient(name, self.x, self.y)):
+                pyxel.play(3, 14)   # when the chef uses a station (chopping board, stove, etc.)
                 self.say("Dish is done!")
         elif name in ("chopping_board", "blender", "pan"):
+            pyxel.play(3, 14)   # when the chef uses a station (chopping board, stove, etc.)
             self.say(self.dish.process(name))
         elif name == "bin":
+            pyxel.play(3, 15)   # dish thrown in the bin
             self.dish = None
 
     def say(self, text):

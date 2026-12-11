@@ -32,8 +32,16 @@ class Order:
             self.frames_left -= 1
         return self.frames_left <= 0
     
+    def text_outline(self, x, y, text, color, outline=0):
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if dx != 0 or dy != 0:
+                    pyxel.text(x + dx, y + dy, text, outline)
+
+        pyxel.text(x, y, text, color)
+    
     def draw(self, x, y, width=39):
-        pyxel.rect(x, y, width, 29, 1)
+        pyxel.rect(x, y, width, 29, 5)
         pyxel.rectb(x, y, width, 29, 7)
 
     # Finished dish icon
@@ -60,19 +68,22 @@ class Order:
             ingredient = abbreviations[name]
             preparation = states[state]
 
-            pyxel.text(
-                x + 19,
-                y + 2 + i * 6,
-                f"{ingredient} {preparation}",
-                7)
+            self.text_outline(
+        x + 18,
+        y + 3 + i * 6,
+        f"{ingredient} {preparation}",
+        7,
+        0
+        )
 
     # Remaining time
         seconds = max(0, (self.frames_left + 29) // 30)
 
-        pyxel.text(
-            x + 3,
-            y + 22,
-            f"{seconds}s",
-            8 if seconds <= 10 else 10
-        )
+        self.text_outline(
+        x + 3,
+    y + 22,
+    f"{seconds}s",
+    8 if seconds <= 10 else 10,
+    0
+)
 
