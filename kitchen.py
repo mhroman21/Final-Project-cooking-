@@ -5,8 +5,14 @@ class Kitchen:
 
     def __init__(self):
 
-        with open("assets/config.json", "r") as file:
-            self.config = json.load(file)
+        # Support both the original assets/ layout and a project folder where
+        # config.json is stored beside the Python files.
+        try:
+            config_file = open("assets/config.json", "r")
+        except FileNotFoundError:
+            config_file = open("config.json", "r")
+        with config_file:
+            self.config = json.load(config_file)
 
         self.width, self.height = self.config["board_size"]
         self.worktop_dishes = {}  # (x, y) -> Dish
