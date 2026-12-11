@@ -16,7 +16,6 @@ class Chef:
         self.y = y
         self.isChef2 = isChef2
         self.dish=None
-        self.inaction = 0
         # The initial sprite will be always the same, so no parameter is needed
         # In Pyxel the image is a tuple with the coordinates of the image in
         # the image bank.
@@ -112,8 +111,9 @@ class Chef:
                 kitchen.worktop_dishes[pos] = self.dish   
                 self.dish = None
             elif self.dish is None and on_table is not None:
-                pyxel.play(3, 13)   # channel 3 so it doesn't cut the music or order sounds
-                self.dish = kitchen.worktop_dishes.pop(pos)
+                pyxel.play(3, 13)
+                self.dish = on_table
+                del kitchen.worktop_dishes[pos]
             elif self.dish is not None:
                 pyxel.play(3, 12)   # channel 3 so it doesn't cut the music or order sounds
                 self.say("Table full!")
