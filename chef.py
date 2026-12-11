@@ -24,7 +24,6 @@ class Chef:
         # It would be a good idea to make the sprite read-only, we will see how
         # to do it in next lectures
         self.image = (0, p1, p2, 16, 16,0)
-        value = random.randint(0, 1)
         self.message = ""
         self.message_timer = 0
     
@@ -97,7 +96,7 @@ class Chef:
             self.x = new_x
             self.y = new_y
         
-    def interact(self, kitchen):
+    def interact(self, kitchen, game=None):
         obj = kitchen.get_adjacent_object(self)
         if obj is None:
             self.say("Too far away!")
@@ -117,7 +116,20 @@ class Chef:
                 self.say("Nothing here!")
             return
 
-        if name == "plate":
+        if name == "serve":
+            if game is None:
+                self.say("Cannot serve now!")
+            elif self.dish is None or not self.dish.done:
+                self.say("That dish is not ready!")
+            else:
+                # A completed dish that matches no waiting ticket is a failure.
+                if game.serve_dish(self.dish):
+                    self.say("Order served!")
+                else:
+                    game.fail_delivery()
+                    self.say("Wrong order!")
+                self.dish = None
+        elif name == "plate":
             if self.dish is None:
                 self.dish = Dish()
             else:
