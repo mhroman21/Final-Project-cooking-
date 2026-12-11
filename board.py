@@ -29,6 +29,29 @@ class Board:
         self.chef = Chef(88, 64, 160, 80, False)
         self.chef2 = Chef(88, 128, 96, 96, True)
         #pyxel.playm(0, loop=True)
+        
+
+# Melody: bouncy arpeggios in C major (triangle wave)
+        pyxel.sounds[0].set(
+            "e3g3c4e4g4e4c4g3a3c4e4a4g4e4d4c4",  # notes
+            "t",                                  # tone: triangle (repeats for all notes)
+            "5",                                  # volume 0-7
+            "f",                                  # effect: fade out = short, plucky notes
+            20,                                   # speed (lower = faster)
+            )
+
+# Bass: notes on the beat with rests between (pulse wave)
+        pyxel.sounds[1].set(
+            "c2rg2rc2rg2rf2rc3rg2rd3r",
+            "p",
+            "3",
+            "f",
+            20,
+        )
+
+# Play both at once on separate channels
+        pyxel.play(0, 0, loop=True)
+        pyxel.play(1, 1, loop=True)
 
         pyxel.init(self.width, self.height, title="Pyxel game demo",display_scale=4)
         pyxel.load("assets/zservice_rush.pyxres")

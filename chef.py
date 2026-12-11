@@ -1,4 +1,4 @@
-import random
+
 from ingredients import Ingredient
 from dish import Dish
 INGREDIENTS = ("tomato", "potato", "onion", "chorizo", "eggs")
