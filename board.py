@@ -233,8 +233,8 @@ class Board:
 
         seconds = max(0, (self.frames_left + 29) // 30)
         timer = f"{seconds // 60}:{seconds % 60:02d}"
-        self.text_outline(2, 2, f"L{self.level_number} S{self.score}", 10, 0)
-        self.text_outline(2, 12, f"F{self.failures}/3", 8, 0)
+        self.text_outline(2, 2, f"L{self.level_number} S {self.score}", 10, 0)
+        self.text_outline(2, 12, f"F {self.failures}/3", 8, 0)
         self.text_outline(2, 22, f"LEFT {self.level.tickets_left}", 7, 0)
 
         # Three 40-pixel tickets fit between the status and timer areas.
