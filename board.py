@@ -169,36 +169,36 @@ class Board:
             return
 
         # Chef 1 movement (arrow keys).
-        if pyxel.btn(pyxel.KEY_LEFT):
+        if pyxel.btn(pyxel.KEY_A):
             self.chef.move("left", self.kitchen)
             self.chef.image = (0, 0, 96, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_RIGHT):
+        if pyxel.btn(pyxel.KEY_D):
             self.chef.move("right", self.kitchen)
             self.chef.image = (0, 48, 96, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_UP):
+        if pyxel.btn(pyxel.KEY_W):
             self.chef.move("up", self.kitchen)
             self.chef.image = (0, 208, 80, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_DOWN):
+        if pyxel.btn(pyxel.KEY_S):
             self.chef.move("down", self.kitchen)
             self.chef.image = (0, 160, 80, 16, 16, 0)
 
         # Chef 2 movement (WASD).
-        if pyxel.btn(pyxel.KEY_A):
+        if pyxel.btn(pyxel.KEY_LEFT):
             self.chef2.move("left", self.kitchen)
             self.chef2.image = (0, 192, 96, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_D):
+        if pyxel.btn(pyxel.KEY_RIGHT):
             self.chef2.move("right", self.kitchen)
             self.chef2.image = (0, 240, 96, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_W):
+        if pyxel.btn(pyxel.KEY_UP):
             self.chef2.move("up", self.kitchen)
             self.chef2.image = (0, 144, 96, 16, 16, 0)
-        if pyxel.btn(pyxel.KEY_S):
+        if pyxel.btn(pyxel.KEY_DOWN):
             self.chef2.move("down", self.kitchen)
             self.chef2.image = (0, 96, 96, 16, 16, 0)
 
-        if pyxel.btnp(pyxel.KEY_RCTRL):
-            self.chef.interact(self.kitchen, self)
         if pyxel.btnp(pyxel.KEY_E):
+            self.chef.interact(self.kitchen, self)
+        if pyxel.btnp(pyxel.KEY_RSHIFT):
             self.chef2.interact(self.kitchen, self)
 
         if self.level.is_over():
