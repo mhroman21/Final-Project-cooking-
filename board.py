@@ -12,7 +12,7 @@ class Board:
     SERVICE_END_PAUSE = 90        # show final score for 3 seconds
     MAX_FAILURES = 3
     MAX_LEVEL = 5
-    FAILURE_PENALTY = 50         # retained from the previous Order implementation
+    FAILURE_PENALTY = 5        # retained from the previous Order implementation
 
     def __init__(self, width: int, height: int):
         self.width = width
